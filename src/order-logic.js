@@ -1,4 +1,5 @@
 export const CUTOFF_MINUTES = 10 * 60;
+export const DAILY_CAPACITY = 250;
 export const SERVICE_TIME_ZONE = 'Asia/Kolkata';
 
 export function serviceClockParts(date) {
@@ -23,12 +24,22 @@ export function isBeforeCutoff(date) {
   return hour * 60 + minute < CUTOFF_MINUTES;
 }
 
-export function acceptOrder(order, now = new Date()) {
+export function totalBoxes(orders) {
+  return orders.reduce((total, order) => total + order.veg + order.nonVeg, 0);
+}
+
+export function acceptOrder(order, now = new Date(), existingOrders = []) {
   if (!isBeforeCutoff(now)) return { ok: false, message: 'Today’s ordering window closed at 10:00 AM. Please contact the manager for help.' };
   if (!order.office?.trim()) return { ok: false, message: 'Enter your office name.' };
   if (!['Kitchen A', 'Kitchen B'].includes(order.kitchen)) return { ok: false, message: 'Choose a kitchen.' };
   if (!Number.isInteger(order.veg) || !Number.isInteger(order.nonVeg) || order.veg < 0 || order.nonVeg < 0 || order.veg + order.nonVeg < 1) {
     return { ok: false, message: 'Enter a whole-box quantity. At least one box is required.' };
+  }
+  const remaining = Math.max(0, DAILY_CAPACITY - totalBoxes(existingOrders));
+  const requested = order.veg + order.nonVeg;
+  if (requested > remaining) {
+    if (remaining === 0) return { ok: false, message: 'Today’s 250-box capacity is full. We can’t take more orders today.' };
+    return { ok: false, message: `Only ${remaining} ${remaining === 1 ? 'box' : 'boxes'} remain in today’s 250-box capacity. Reduce the order and try again.` };
   }
   return { ok: true, order: { ...order, office: order.office.trim() } };
 }
