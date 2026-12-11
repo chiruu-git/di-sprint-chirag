@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { acceptOrder, isBeforeCutoff, kitchenTotals } from '../src/order-logic.js';
+import { acceptOrder, isBeforeCutoff, kitchenTotals, totalBoxes, DAILY_CAPACITY } from '../src/order-logic.js';
 
 const baseOrder = { office: 'Hebbal software office', kitchen: 'Kitchen A', veg: 40, nonVeg: 20 };
 
@@ -28,6 +28,35 @@ test('adds veg and non-veg counts separately for each kitchen', () => {
     'Kitchen A': { veg: 70, nonVeg: 20 },
     'Kitchen B': { veg: 15, nonVeg: 0 }
   });
+});
+
+test('allows orders up to the shared 250-box cap across both kitchens', () => {
+  const existing = [
+    { kitchen: 'Kitchen A', veg: 100, nonVeg: 20 },
+    { kitchen: 'Kitchen B', veg: 100, nonVeg: 10 }
+  ];
+  assert.equal(totalBoxes(existing), 230);
+  const result = acceptOrder({ ...baseOrder, veg: 10, nonVeg: 10 }, new Date('2026-01-01T04:00:00Z'), existing);
+  assert.equal(result.ok, true);
+  assert.equal(totalBoxes([...existing, result.order]), DAILY_CAPACITY);
+});
+
+test('rejects an order that would exceed capacity and reports remaining boxes', () => {
+  const existing = [
+    { kitchen: 'Kitchen A', veg: 100, nonVeg: 20 },
+    { kitchen: 'Kitchen B', veg: 100, nonVeg: 20 }
+  ];
+  const result = acceptOrder({ ...baseOrder, veg: 9, nonVeg: 2 }, new Date('2026-01-01T04:00:00Z'), existing);
+  assert.equal(result.ok, false);
+  assert.match(result.message, /Only 10 boxes remain/);
+  assert.equal(totalBoxes(existing), 240);
+});
+
+test('closes ordering when all 250 boxes are allocated', () => {
+  const existing = [{ kitchen: 'Kitchen A', veg: 180, nonVeg: 70 }];
+  const result = acceptOrder(baseOrder, new Date('2026-01-01T04:00:00Z'), existing);
+  assert.equal(result.ok, false);
+  assert.match(result.message, /250-box capacity is full/);
 });
 
 test('validates office, kitchen, and positive whole-box quantities', () => {
