@@ -2,6 +2,8 @@
 
 A lightweight daily lunch ordering page and live kitchen count board for a fictional Mysuru tiffin service.
 
+**Live app:** [chiruu-git.github.io/di-sprint-chirag](https://chiruu-git.github.io/di-sprint-chirag/)
+
 ## Run locally
 
 Requires Node.js 20 or newer. No install step or third-party runtime dependencies are needed.
@@ -29,7 +31,7 @@ Kitchen assignment is selected by the office placing its order. The sample uses 
 
 ## Deploy to GitHub Pages
 
-Push this repository to GitHub on `main` or `master`, then enable GitHub Pages with **GitHub Actions** as the build and deployment source in the repository's Pages settings. The workflow in `.github/workflows/deploy.yml` runs the tests on every push; only a passing run deploys the site. The Pages job publishes the repository root as a static site. GitHub displays the live URL in the workflow's `github-pages` environment after the first successful run.
+GitHub Pages is configured to publish with **GitHub Actions**. The workflow in `.github/workflows/deploy.yml` runs tests on every push; a passing push to `main` or `master` deploys the repository root as a static site. The live app is linked above.
 
 ## Pitch
 
