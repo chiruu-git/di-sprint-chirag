@@ -22,15 +22,19 @@ Then open [http://localhost:4173](http://localhost:4173).
 - Caps accepted orders at 250 boxes per day across Kitchen A and Kitchen B. If an order would exceed the remaining capacity, the full order is rejected with the number of boxes still available; ordering closes when the cap is reached.
 - Shows confirmed office orders and separate veg, non-veg, and total box counts per kitchen.
 - Saves today's orders in that browser's local storage. This demo has no shared server database, so separate devices do not sync.
+- Includes the supplied sample day: Kitchen A receives 70 veg and 20 non-veg boxes; Kitchen B receives 15 veg boxes. The Law College order at 10:04 AM is excluded.
 
 The 250-box limit is therefore local to one browser and cannot prevent overbooking across separate offices or simultaneous devices. A real service rollout needs a shared backend that reserves capacity atomically. No per-kitchen limit is assumed because the kitchen split of the 250-box plan was not specified.
-- Includes the supplied sample day: Kitchen A receives 70 veg and 20 non-veg boxes; Kitchen B receives 15 veg boxes. The Law College order at 10:04 AM is excluded.
 
 Kitchen assignment is selected by the office placing its order. The sample uses Kitchen A for Hebbal and Hospital Admin, and Kitchen B for Saraswathipuram.
 
 ## Tests
 
 `npm test` checks the cutoff, kitchen totals, order validation, exact capacity fill, over-capacity rejection, and closing when all 250 boxes are allocated.
+
+## Estimated client benefit
+
+Assume 25 operating days in a month. At one wrong-count day in 20, that is `25 / 20 = 1.25` affected days monthly. At 15 boxes per affected day, about `1.25 × 15 = 18.75` boxes (roughly 19) are affected each month. At Rs 80 per wasted box, the upper-bound exposure is `18.75 × Rs 80 = Rs 1,500/month`, or `Rs 1,500 × 12 = Rs 18,000/year`. This is not a guaranteed saving: the brief combines boxes that are short and boxes that are wasted, so the actual avoidable waste cost may be lower. No time-saved estimate is claimed because the time spent on manual counting was not provided.
 
 ## Deploy to GitHub Pages
 
