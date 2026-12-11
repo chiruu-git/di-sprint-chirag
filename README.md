@@ -1,8 +1,10 @@
 # Annapoorna Tiffin Centre
 
-A lightweight daily lunch ordering page and live kitchen count board for a fictional Mysuru tiffin service.
+A lightweight two-page daily lunch ordering app for a fictional Mysuru tiffin service: offices place orders on one page and kitchens read today's live counts on another.
 
 **Live app:** [chiruu-git.github.io/di-sprint-chirag](https://chiruu-git.github.io/di-sprint-chirag/)
+
+**Kitchen view:** [Today’s kitchen counts](https://chiruu-git.github.io/di-sprint-chirag/kitchen.html)
 
 ## Run locally
 
@@ -15,13 +17,20 @@ npm start
 
 Then open [http://localhost:4173](http://localhost:4173).
 
+## Pages
+
+- **Office orders:** [index.html](index.html) for entering an office, kitchen, and veg/non-veg quantities.
+- **Kitchen counts:** [kitchen.html](kitchen.html) for today's kitchen totals, capacity use, and the office-by-office roll-up.
+
+Use the page navigation to move between the two views. Both pages read the same browser-local order list, so they stay in sync in tabs on the same browser. The demo has no shared server database, so separate devices do not sync.
+
 ## What it does
 
 - Accepts an office name, Kitchen A or B, and whole-box veg/non-veg quantities.
 - Enforces the 10:00 AM cutoff in Mysuru time (Asia/Kolkata), regardless of the device timezone. An order at exactly 10:00 AM IST is rejected.
 - Caps accepted orders at 250 boxes per day across Kitchen A and Kitchen B. If an order would exceed the remaining capacity, the full order is rejected with the number of boxes still available; ordering closes when the cap is reached.
-- Shows confirmed office orders and separate veg, non-veg, and total box counts per kitchen.
-- Saves today's orders in that browser's local storage. Use **Reset today’s orders** below the roll-up to clear today's data in this browser; a confirmation appears first, and the cleared state remains after reload. This demo has no shared server database, so separate devices do not sync and resetting one browser does not clear another.
+- Shows confirmed office orders and separate veg, non-veg, and total box counts per kitchen on the kitchen page.
+- Saves today's orders in that browser's local storage. On the kitchen page, use **Reset today’s orders** below the roll-up to clear today's data in this browser; a confirmation appears first, and the cleared state remains after reload. Resetting one browser does not clear another.
 - Includes the supplied sample day: Kitchen A receives 70 veg and 20 non-veg boxes; Kitchen B receives 15 veg boxes. The Law College order at 10:04 AM is excluded.
 
 The 250-box limit is therefore local to one browser and cannot prevent overbooking across separate offices or simultaneous devices. A real service rollout needs a shared backend that reserves capacity atomically. No per-kitchen limit is assumed because the kitchen split of the 250-box plan was not specified.

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c31">
+  <meta name="description" content="Today's confirmed lunch box totals for Annapoorna's kitchens.">
+  <title>Kitchen counts · Annapoorna</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Annapoorna home"><span class="brand-mark">ಅ</span><span><strong>annapoorna</strong><small>TIFFIN CENTRE · MYSURU</small></span></a>
+      <nav class="page-nav" aria-label="Main navigation"><a href="index.html">Office orders</a><a class="active" href="kitchen.html" aria-current="page">Kitchen counts</a></nav>
+      <div class="service-pill"><span class="live-dot"></span> Lunch service <span class="pill-divider">·</span> <span id="today-label"></span></div>
+    </header>
+    <main>
+      <section class="kitchen-hero"><div><div class="eyebrow"><span class="eyebrow-line"></span> KITCHEN VIEW</div><h1>Today’s prep list</h1><p>Confirmed office orders, grouped by kitchen and meal type.</p></div><a class="kitchen-shortcut" href="index.html">← Back to office orders</a></section>
+      <section class="kitchen-summary panel">
+        <div class="kitchen-summary-heading"><div><span class="step-label">TODAY’S CONFIRMED ORDERS</span><h2>Kitchen counts</h2><p id="order-count">0 offices · 0 boxes</p></div><span class="panel-icon kitchen-panel-icon">▦</span></div>
+        <div id="kitchen-grid" class="kitchen-grid"></div>
+        <div class="capacity-block"><div class="capacity-row"><span>Daily production capacity</span><strong id="capacity-summary">0 / 250 boxes</strong></div><div class="capacity-track"><span id="capacity-fill" role="progressbar" aria-label="Daily production capacity" aria-valuemin="0" aria-valuemax="250" aria-valuenow="0"></span></div><div class="capacity-note" id="capacity-note">250 boxes remain across both kitchens</div></div>
+        <div class="kitchen-footnote"><span class="footnote-check">✓</span> This browser updates when orders are placed in another Annapoorna tab</div>
+      </section>
+      <section class="orders-section kitchen-orders"><div class="orders-heading"><div><span class="step-label">OFFICE BY OFFICE</span><h2>Confirmed orders</h2></div><div class="order-actions"><button id="sample-data" class="text-button" type="button">Load sample day <span>↗</span></button><button id="reset-today" class="text-button reset-button" type="button">Reset today’s orders</button></div></div><ul id="order-list" class="order-list"></ul></section>
+      <p class="storage-note">Demo data is stored in this browser only. Separate devices do not sync.</p>
+      <section class="promise-strip"><span class="promise-mark">✳</span><p>One clear count for both kitchens. <strong>Less waste in our kitchens.</strong></p><span class="promise-note">Cooked with care, counted with care.</span></section>
+    </main>
+    <footer><span>© Annapoorna Tiffin Centre · Mysuru</span><span>Kitchen counts refresh when orders change.</span></footer>
+  </div>
+  <script type="module" src="kitchen.js"></script>
+</body>
+</html>
