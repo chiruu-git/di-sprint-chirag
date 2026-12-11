@@ -3,12 +3,14 @@ import { acceptOrder, kitchenTotals, isBeforeCutoff, formatQuantity, serviceDayK
 const STORAGE_KEY = 'annapoorna-orders-v1';
 const form = document.querySelector('#order-form');
 const formMessage = document.querySelector('#form-message');
+const orderToast = document.querySelector('#order-toast');
 const sampleButton = document.querySelector('#sample-data');
 const dateLabel = document.querySelector('#today-label');
 const cutoffLabel = document.querySelector('#cutoff-label');
 const orderList = document.querySelector('#order-list');
 const kitchenGrid = document.querySelector('#kitchen-grid');
 const countLabel = document.querySelector('#order-count');
+let toastTimer;
 
 const today = new Date();
 const dayKey = serviceDayKey(today);
@@ -37,6 +39,17 @@ function render() {
   }).join('');
   orderList.innerHTML = orders.length ? orders.slice().reverse().map(order => `<li class="order-row"><div class="order-main"><strong>${escapeHtml(order.office)}</strong><span>${escapeHtml(order.kitchen)} · ${escapeHtml(order.time)}</span></div><div class="order-quantities"><span>${order.veg} veg</span><span>${order.nonVeg} non-veg</span></div></li>`).join('') : '<li class="empty-state">No orders yet. The first confirmed order will appear here.</li>';
 }
+function showOrderToast() {
+  clearTimeout(toastTimer);
+  orderToast.hidden = false;
+  orderToast.classList.remove('toast-visible');
+  void orderToast.offsetWidth;
+  orderToast.classList.add('toast-visible');
+  toastTimer = setTimeout(() => {
+    orderToast.classList.remove('toast-visible');
+    setTimeout(() => { orderToast.hidden = true; }, 220);
+  }, 3200);
+}
 
 form.addEventListener('submit', event => {
   event.preventDefault();
@@ -46,9 +59,10 @@ form.addEventListener('submit', event => {
   if (!result.ok) { formMessage.textContent = result.message; formMessage.className = 'form-message error'; return; }
   saveOrders([...getOrders(), result.order]);
   form.reset();
-  formMessage.textContent = 'Order confirmed. The kitchen totals are updated.';
+  formMessage.textContent = 'Order placed successfully. Kitchen totals are updated.';
   formMessage.className = 'form-message success';
   render();
+  showOrderToast();
 });
 
 sampleButton.addEventListener('click', () => {
