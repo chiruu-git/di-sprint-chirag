@@ -28,6 +28,10 @@ export function totalBoxes(orders) {
   return orders.reduce((total, order) => total + order.veg + order.nonVeg, 0);
 }
 
+export function replaceDayOrders(allOrders, day, dayOrders) {
+  return [...allOrders.filter(order => order.day !== day), ...dayOrders];
+}
+
 export function acceptOrder(order, now = new Date(), existingOrders = []) {
   if (!isBeforeCutoff(now)) return { ok: false, message: 'Today’s ordering window closed at 10:00 AM. Please contact the manager for help.' };
   if (!order.office?.trim()) return { ok: false, message: 'Enter your office name.' };

@@ -21,7 +21,7 @@ Then open [http://localhost:4173](http://localhost:4173).
 - Enforces the 10:00 AM cutoff in Mysuru time (Asia/Kolkata), regardless of the device timezone. An order at exactly 10:00 AM IST is rejected.
 - Caps accepted orders at 250 boxes per day across Kitchen A and Kitchen B. If an order would exceed the remaining capacity, the full order is rejected with the number of boxes still available; ordering closes when the cap is reached.
 - Shows confirmed office orders and separate veg, non-veg, and total box counts per kitchen.
-- Saves today's orders in that browser's local storage. This demo has no shared server database, so separate devices do not sync.
+- Saves today's orders in that browser's local storage. Use **Reset today’s orders** below the roll-up to clear today's data in this browser; a confirmation appears first, and the cleared state remains after reload. This demo has no shared server database, so separate devices do not sync and resetting one browser does not clear another.
 - Includes the supplied sample day: Kitchen A receives 70 veg and 20 non-veg boxes; Kitchen B receives 15 veg boxes. The Law College order at 10:04 AM is excluded.
 
 The 250-box limit is therefore local to one browser and cannot prevent overbooking across separate offices or simultaneous devices. A real service rollout needs a shared backend that reserves capacity atomically. No per-kitchen limit is assumed because the kitchen split of the 250-box plan was not specified.

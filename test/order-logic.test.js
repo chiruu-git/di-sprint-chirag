@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { acceptOrder, isBeforeCutoff, kitchenTotals, totalBoxes, DAILY_CAPACITY } from '../src/order-logic.js';
+import { acceptOrder, isBeforeCutoff, kitchenTotals, totalBoxes, DAILY_CAPACITY, replaceDayOrders } from '../src/order-logic.js';
 
 const baseOrder = { office: 'Hebbal software office', kitchen: 'Kitchen A', veg: 40, nonVeg: 20 };
 
@@ -70,4 +70,13 @@ test('validates office, kitchen, and positive whole-box quantities', () => {
 test('cutoff check uses Mysuru time regardless of the device timezone', () => {
   assert.equal(isBeforeCutoff(new Date('2026-01-01T04:29:00Z')), true);
   assert.equal(isBeforeCutoff(new Date('2026-01-01T04:30:00Z')), false);
+});
+
+test('replacing a day clears only that day and preserves orders from other days', () => {
+  const stored = [
+    { office: 'Yesterday office', day: '2026-12-10' },
+    { office: 'Today office', day: '2026-12-11' }
+  ];
+  assert.deepEqual(replaceDayOrders(stored, '2026-12-11', []), [stored[0]]);
+  assert.deepEqual(replaceDayOrders(stored, '2026-12-11', [{ office: 'New order', day: '2026-12-11' }]), [stored[0], { office: 'New order', day: '2026-12-11' }]);
 });

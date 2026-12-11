@@ -1,10 +1,11 @@
-import { acceptOrder, kitchenTotals, isBeforeCutoff, formatQuantity, serviceDayKey, SERVICE_TIME_ZONE, DAILY_CAPACITY, totalBoxes } from './src/order-logic.js';
+import { acceptOrder, kitchenTotals, isBeforeCutoff, formatQuantity, serviceDayKey, SERVICE_TIME_ZONE, DAILY_CAPACITY, totalBoxes, replaceDayOrders } from './src/order-logic.js';
 
 const STORAGE_KEY = 'annapoorna-orders-v1';
 const form = document.querySelector('#order-form');
 const formMessage = document.querySelector('#form-message');
 const orderToast = document.querySelector('#order-toast');
 const sampleButton = document.querySelector('#sample-data');
+const resetButton = document.querySelector('#reset-today');
 const dateLabel = document.querySelector('#today-label');
 const cutoffLabel = document.querySelector('#cutoff-label');
 const orderList = document.querySelector('#order-list');
@@ -19,11 +20,14 @@ const today = new Date();
 const dayKey = serviceDayKey(today);
 dateLabel.textContent = today.toLocaleDateString('en-IN', { timeZone: SERVICE_TIME_ZONE, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
-function getOrders() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]').filter(order => order.day === dayKey); }
-  catch { return []; }
+function getStoredOrders() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    return Array.isArray(parsed) ? parsed : [];
+  } catch { return []; }
 }
-function saveOrders(orders) { localStorage.setItem(STORAGE_KEY, JSON.stringify(orders)); }
+function getOrders() { return getStoredOrders().filter(order => order.day === dayKey); }
+function saveOrders(orders) { localStorage.setItem(STORAGE_KEY, JSON.stringify(replaceDayOrders(getStoredOrders(), dayKey, orders))); }
 function updateCutoff() {
   const openByTime = isBeforeCutoff(new Date());
   const remaining = Math.max(0, DAILY_CAPACITY - totalBoxes(getOrders()));
@@ -84,6 +88,20 @@ sampleButton.addEventListener('click', () => {
   ];
   saveOrders(sample);
   formMessage.textContent = 'Sample day loaded: 135 accepted boxes across both kitchens. The 10:04 AM law college order is excluded by the cutoff.';
+  formMessage.className = 'form-message success';
+  render();
+});
+
+resetButton.addEventListener('click', () => {
+  if (!getOrders().length) {
+    formMessage.textContent = 'There are no saved orders for today to reset.';
+    formMessage.className = 'form-message';
+    return;
+  }
+  if (!window.confirm("Clear today's saved orders in this browser?")) return;
+  saveOrders([]);
+  form.reset();
+  formMessage.textContent = 'Today’s orders are reset. This will stay clear when you reopen the page.';
   formMessage.className = 'form-message success';
   render();
 });
