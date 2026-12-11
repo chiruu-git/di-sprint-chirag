@@ -1,0 +1,46 @@
+export const CUTOFF_MINUTES = 10 * 60;
+export const SERVICE_TIME_ZONE = 'Asia/Kolkata';
+
+export function serviceClockParts(date) {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: SERVICE_TIME_ZONE,
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23'
+  }).formatToParts(date);
+  return Object.fromEntries(parts.filter(part => part.type === 'hour' || part.type === 'minute').map(part => [part.type, Number(part.value)]));
+}
+
+export function serviceDayKey(date) {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: SERVICE_TIME_ZONE,
+    year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(date);
+}
+
+export function isBeforeCutoff(date) {
+  const { hour, minute } = serviceClockParts(date);
+  return hour * 60 + minute < CUTOFF_MINUTES;
+}
+
+export function acceptOrder(order, now = new Date()) {
+  if (!isBeforeCutoff(now)) return { ok: false, message: 'Today’s ordering window closed at 10:00 AM. Please contact the manager for help.' };
+  if (!order.office?.trim()) return { ok: false, message: 'Enter your office name.' };
+  if (!['Kitchen A', 'Kitchen B'].includes(order.kitchen)) return { ok: false, message: 'Choose a kitchen.' };
+  if (!Number.isInteger(order.veg) || !Number.isInteger(order.nonVeg) || order.veg < 0 || order.nonVeg < 0 || order.veg + order.nonVeg < 1) {
+    return { ok: false, message: 'Enter a whole-box quantity. At least one box is required.' };
+  }
+  return { ok: true, order: { ...order, office: order.office.trim() } };
+}
+
+export function kitchenTotals(orders) {
+  return orders.reduce((totals, order) => {
+    const kitchen = order.kitchen;
+    totals[kitchen] ??= { veg: 0, nonVeg: 0 };
+    totals[kitchen].veg += order.veg;
+    totals[kitchen].nonVeg += order.nonVeg;
+    return totals;
+  }, {});
+}
+
+export function formatQuantity(value) { return String(value).padStart(2, '0'); }

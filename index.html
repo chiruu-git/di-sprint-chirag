@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173c31">
+  <meta name="description" content="Annapoorna Tiffin Centre daily office lunch ordering and kitchen counts.">
+  <title>Annapoorna · Lunch desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Annapoorna home"><span class="brand-mark">ಅ</span><span><strong>annapoorna</strong><small>TIFFIN CENTRE · MYSURU</small></span></a>
+      <div class="service-pill"><span class="live-dot"></span> Lunch service <span class="pill-divider">·</span> <span id="today-label"></span></div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> A smoother lunch, every day</div><h1>Good food.<br><em>Right on time.</em></h1><p>Place today’s office lunch order before 10 and we’ll take it from there. Freshly cooked in Mysuru, counted right.</p><div class="cutoff-chip" id="cutoff-label"></div></div>
+        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="art-circle circle-one"></div><div class="art-circle circle-two"></div><div class="leaf leaf-one"></div><div class="leaf leaf-two"></div><div class="bowl"><div class="rice"></div><div class="curry"></div><div class="greens"></div><div class="papad"></div></div><div class="art-caption">Made fresh in Mysuru <span>✳</span></div></div>
+      </section>
+      <section class="dashboard">
+        <div class="section-heading"><div><div class="eyebrow muted"><span class="eyebrow-line"></span> TODAY’S SERVICE</div><h2>The lunch desk</h2></div><div class="order-count"><span class="count-icon">↗</span><span id="order-count">0 offices</span> ordering today</div></div>
+        <div class="dashboard-grid">
+          <section class="panel order-panel"><div class="panel-heading"><div><span class="step-label">01 / PLACE ORDER</span><h3>Office lunch order</h3></div><span class="panel-icon">＋</span></div><form id="order-form"><label class="field-label" for="office">Office name</label><input id="office" name="office" placeholder="e.g. Hebbal software office" required maxlength="80"><label class="field-label" for="kitchen">Assigned kitchen</label><select id="kitchen" name="kitchen" required><option value="Kitchen A">Kitchen A · Hebbal</option><option value="Kitchen B">Kitchen B · Saraswathipuram</option></select><div class="quantity-heading"><span class="field-label">How many boxes?</span><span class="hint">Whole boxes only</span></div><div class="quantity-grid"><label class="quantity-field"><span>🥬 <b>Veg</b></span><input name="veg" type="number" min="0" step="1" value="0" inputmode="numeric" aria-label="Veg box quantity"></label><label class="quantity-field"><span>🍗 <b>Non-veg</b></span><input name="nonVeg" type="number" min="0" step="1" value="0" inputmode="numeric" aria-label="Non-veg box quantity"></label></div><button class="submit-button" type="submit">Confirm today’s order <span>→</span></button><p class="form-message" id="form-message" aria-live="polite">Orders close promptly at 10:00 AM.</p></form></section>
+          <section class="panel kitchen-panel"><div class="panel-heading"><div><span class="step-label">02 / KITCHEN COUNTS</span><h3>Ready for the kitchen</h3></div><span class="panel-icon kitchen-panel-icon">▦</span></div><p class="panel-intro">Live totals from confirmed orders. Picked up by both kitchens before prep.</p><div id="kitchen-grid" class="kitchen-grid"></div><div class="kitchen-footnote"><span class="footnote-check">✓</span> Counts update as each order is placed</div></section>
+        </div>
+        <section class="orders-section"><div class="orders-heading"><div><span class="step-label">TODAY’S CONFIRMED ORDERS</span><h3>Office roll-up</h3></div><button id="sample-data" class="text-button" type="button">Load sample day <span>↗</span></button></div><ul id="order-list" class="order-list"></ul></section>
+      </section>
+      <section class="promise-strip"><span class="promise-mark">✳</span><p>More certainty for your lunch. <strong>Less waste in our kitchens.</strong></p><span class="promise-note">Cooked with care, counted with care.</span></section>
+    </main>
+    <footer><span>© Annapoorna Tiffin Centre · Mysuru</span><span>Questions about an order? Call the lunch desk.</span></footer>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
