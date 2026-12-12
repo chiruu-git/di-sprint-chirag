@@ -24,6 +24,17 @@ Then open [http://localhost:4173](http://localhost:4173).
 
 Use the page navigation to move between the two views. Both pages read the same browser-local order list, so they stay in sync in tabs on the same browser. The demo has no shared server database, so separate devices do not sync.
 
+## Project layout
+
+- `assets/css/` contains the page styles.
+- `assets/js/` contains the browser code for office orders and kitchen counts.
+- `src/` contains shared order rules and browser storage helpers.
+- `test/` contains automated tests.
+- `scripts/` contains the local development server.
+- `.github/workflows/` contains the test and Pages deployment workflow.
+
+The two HTML entry pages and `pitch.pdf` stay at the repository root for the GitHub Pages site and sprint submission.
+
 ## What it does
 
 - Accepts an office name, Kitchen A or B, and whole-box veg/non-veg quantities.

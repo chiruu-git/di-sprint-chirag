@@ -1,5 +1,5 @@
-import { acceptOrder, isBeforeCutoff, serviceDayKey, SERVICE_TIME_ZONE, DAILY_CAPACITY, totalBoxes } from './src/order-logic.js';
-import { getTodayOrders, saveTodayOrders } from './src/order-store.js';
+import { acceptOrder, isBeforeCutoff, serviceDayKey, SERVICE_TIME_ZONE, DAILY_CAPACITY, totalBoxes } from '../../src/order-logic.js';
+import { getTodayOrders, saveTodayOrders } from '../../src/order-store.js';
 
 const form = document.querySelector('#order-form');
 const formMessage = document.querySelector('#form-message');

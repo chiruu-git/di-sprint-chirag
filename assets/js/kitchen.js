@@ -1,5 +1,5 @@
-import { formatQuantity, kitchenTotals, DAILY_CAPACITY, serviceDayKey, totalBoxes } from './src/order-logic.js';
-import { getTodayOrders, saveTodayOrders } from './src/order-store.js';
+import { formatQuantity, kitchenTotals, DAILY_CAPACITY, serviceDayKey, totalBoxes } from '../../src/order-logic.js';
+import { getTodayOrders, saveTodayOrders } from '../../src/order-store.js';
 
 const dateLabel = document.querySelector('#today-label');
 const countLabel = document.querySelector('#order-count');
