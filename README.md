@@ -51,4 +51,4 @@ GitHub Pages is configured to publish with **GitHub Actions**. The workflow in `
 
 ## Pitch
 
-See [`pitch.pdf`](pitch.pdf) for the one-page product pitch and impact estimate.
+See [`pitch.pdf`](pitch.pdf) for the three-slide pitch covering the problem, solution, and estimated client value.
