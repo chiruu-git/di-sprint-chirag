@@ -12,6 +12,7 @@ const today = new Date();
 dateLabel.textContent = today.toLocaleDateString('en-IN', { timeZone: SERVICE_TIME_ZONE, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
 function updateCutoff() {
+  // Update the form's open/closed display; acceptOrder still enforces the rule on submit.
   const openByTime = isBeforeCutoff(new Date());
   const remaining = Math.max(0, DAILY_CAPACITY - totalBoxes(getTodayOrders()));
   const open = openByTime && remaining > 0;
@@ -33,6 +34,7 @@ function showOrderToast() {
 }
 
 form.addEventListener('submit', event => {
+  // If order fields change, update the payload below and validation in src/order-logic.js.
   event.preventDefault();
   const data = new FormData(form);
   const order = {

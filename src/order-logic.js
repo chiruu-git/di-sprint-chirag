@@ -1,3 +1,4 @@
+// Change these shared rules here; the cutoff uses Mysuru local time.
 export const CUTOFF_MINUTES = 10 * 60;
 export const DAILY_CAPACITY = 250;
 export const SERVICE_TIME_ZONE = 'Asia/Kolkata';
@@ -33,6 +34,7 @@ export function replaceDayOrders(allOrders, day, dayOrders) {
 }
 
 export function acceptOrder(order, now = new Date(), existingOrders = []) {
+  // Keep every acceptance rule in this gate so UI changes cannot bypass them.
   if (!isBeforeCutoff(now)) return { ok: false, message: 'Today’s ordering window closed at 10:00 AM. Please contact the manager for help.' };
   if (!order.office?.trim()) return { ok: false, message: 'Enter your office name.' };
   if (!['Kitchen A', 'Kitchen B'].includes(order.kitchen)) return { ok: false, message: 'Choose a kitchen.' };
@@ -49,6 +51,7 @@ export function acceptOrder(order, now = new Date(), existingOrders = []) {
 }
 
 export function kitchenTotals(orders) {
+  // Change the grouping or meal categories here if kitchen reporting changes.
   return orders.reduce((totals, order) => {
     const kitchen = order.kitchen;
     totals[kitchen] ??= { veg: 0, nonVeg: 0 };

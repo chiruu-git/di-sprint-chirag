@@ -19,6 +19,7 @@ function escapeHtml(value) {
 }
 
 function render() {
+  // Kitchen totals, capacity display, and the office roll-up are assembled here.
   const orders = getTodayOrders();
   const boxes = totalBoxes(orders);
   const remaining = Math.max(0, DAILY_CAPACITY - boxes);
@@ -36,6 +37,7 @@ function render() {
 }
 
 sampleButton.addEventListener('click', () => {
+  // Edit this sample set for a different reviewer demo; the late sample stays excluded.
   const sample = [
     { office: 'Hebbal software office', kitchen: 'Kitchen A', veg: 40, nonVeg: 20, day: serviceDayKey(new Date()), time: '9:12 AM' },
     { office: 'Saraswathipuram bank branch', kitchen: 'Kitchen B', veg: 15, nonVeg: 0, day: serviceDayKey(new Date()), time: '9:58 AM' },
@@ -46,6 +48,7 @@ sampleButton.addEventListener('click', () => {
 });
 
 resetButton.addEventListener('click', () => {
+  // Reset affects today's saved orders in this browser only.
   if (!getTodayOrders().length) {
     window.alert('There are no saved orders for today to reset.');
     return;
