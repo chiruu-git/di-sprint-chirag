@@ -17,7 +17,7 @@ function updateCutoff() {
   const openByTime = isBeforeCutoff(new Date());
   const remaining = Math.max(0, DAILY_CAPACITY - totalBoxes(getTodayOrders()));
   const open = openByTime && remaining > 0;
-  cutoffLabel.textContent = !openByTime ? 'Cutoff passed · orders closed' : remaining === 0 ? 'Daily capacity reached · orders closed' : `Orders open until 10:00 AM · ${remaining} boxes left`;
+  cutoffLabel.textContent = !openByTime ? 'Cutoff passed · orders closed' : remaining === 0 ? 'Daily capacity reached · orders closed' : `Orders open until 10:00 PM · ${remaining} boxes left`;
   cutoffLabel.classList.toggle('closed', !open);
   form.querySelectorAll('input, select, button[type="submit"]').forEach(el => { el.disabled = !open; });
 }

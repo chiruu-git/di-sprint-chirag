@@ -4,19 +4,19 @@ import { acceptOrder, isBeforeCutoff, kitchenTotals, totalBoxes, DAILY_CAPACITY,
 
 const baseOrder = { office: 'Hebbal software office', kitchen: 'Kitchen A', veg: 40, nonVeg: 20 };
 
-// These ISO timestamps are UTC; Jan 1 at 04:30Z is exactly 10:00 AM in Mysuru (UTC+5:30).
-// If the cutoff changes, move the before/at/after instants below to match it.
-test('accepts an order one minute before the 10 AM cutoff', () => {
-  const result = acceptOrder(baseOrder, new Date('2026-01-01T04:29:00Z'));
+// Write test instants in Mysuru time with the +05:30 offset, so no UTC conversion is needed.
+// If the cutoff changes, keep these examples one minute before, exactly at, and after it.
+test('accepts an order one minute before the 10 PM cutoff', () => {
+  const result = acceptOrder(baseOrder, new Date('2026-01-01T21:59:00+05:30'));
   assert.equal(result.ok, true);
   assert.equal(result.order.veg, 40);
 });
 
-test('rejects orders at and after 10 AM', () => {
-  for (const time of [new Date('2026-01-01T04:30:00Z'), new Date('2026-01-01T04:34:00Z')]) {
+test('rejects orders at and after 10 PM', () => {
+  for (const time of [new Date('2026-01-01T22:00:00+05:30'), new Date('2026-01-01T22:04:00+05:30')]) {
     const result = acceptOrder(baseOrder, time);
     assert.equal(result.ok, false);
-    assert.match(result.message, /closed at 10:00 AM/);
+    assert.match(result.message, /closed at 10:00 PM/);
   }
 });
 
@@ -70,8 +70,8 @@ test('validates office, kitchen, and positive whole-box quantities', () => {
 });
 
 test('cutoff check uses Mysuru time regardless of the device timezone', () => {
-  assert.equal(isBeforeCutoff(new Date('2026-01-01T04:29:00Z')), true);
-  assert.equal(isBeforeCutoff(new Date('2026-01-01T04:30:00Z')), false);
+  assert.equal(isBeforeCutoff(new Date('2026-01-01T21:59:00+05:30')), true);
+  assert.equal(isBeforeCutoff(new Date('2026-01-01T22:00:00+05:30')), false);
 });
 
 test('replacing a day clears only that day and preserves orders from other days', () => {
