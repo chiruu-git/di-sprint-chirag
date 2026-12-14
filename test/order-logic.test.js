@@ -6,17 +6,17 @@ const baseOrder = { office: 'Hebbal software office', kitchen: 'Kitchen A', veg:
 
 // Write test instants in Mysuru time with the +05:30 offset, so no UTC conversion is needed.
 // If the cutoff changes, keep these examples one minute before, exactly at, and after it.
-test('accepts an order one minute before the 10 PM cutoff', () => {
-  const result = acceptOrder(baseOrder, new Date('2026-01-01T21:59:00+05:30'));
+test('accepts an order one minute before the 10 AM cutoff', () => {
+  const result = acceptOrder(baseOrder, new Date('2026-01-01T09:59:00+05:30'));
   assert.equal(result.ok, true);
   assert.equal(result.order.veg, 40);
 });
 // time
 test('rejects orders at and after 10 PM', () => {
-  for (const time of [new Date('2026-01-01T22:00:00+05:30'), new Date('2026-01-01T22:04:00+05:30')]) { // time
+  for (const time of [new Date('2026-01-01T10:00:00+05:30'), new Date('2026-01-01T10:04:00+05:30')]) { // time
     const result = acceptOrder(baseOrder, time);
     assert.equal(result.ok, false);
-    assert.match(result.message, /closed at 10:00 PM/); //time
+    assert.match(result.message, /closed at 10:00 AM/); //time
   }
 });
 
@@ -70,8 +70,8 @@ test('validates office, kitchen, and positive whole-box quantities', () => {
 });
 // time
 test('cutoff check uses Mysuru time regardless of the device timezone', () => {
-  assert.equal(isBeforeCutoff(new Date('2026-01-01T09:59:00+05:30')), true);
-  assert.equal(isBeforeCutoff(new Date('2026-01-01T10:00:00+05:30')), false);
+  assert.equal(isBeforeCutoff(new Date('2026-01-01T09:59:00+05:30')), true); // time
+  assert.equal(isBeforeCutoff(new Date('2026-01-01T10:00:00+05:30')), false); // time
 });
 
 test('replacing a day clears only that day and preserves orders from other days', () => {
