@@ -13,6 +13,7 @@ dateLabel.textContent = today.toLocaleDateString('en-IN', { timeZone: SERVICE_TI
 
 function updateCutoff() {
   // Update the form's open/closed display; acceptOrder still enforces the rule on submit.
+  // If the cutoff changes, update this displayed time to match CUTOFF_MINUTES in src/order-logic.js.
   const openByTime = isBeforeCutoff(new Date());
   const remaining = Math.max(0, DAILY_CAPACITY - totalBoxes(getTodayOrders()));
   const open = openByTime && remaining > 0;

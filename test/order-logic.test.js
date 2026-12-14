@@ -4,6 +4,8 @@ import { acceptOrder, isBeforeCutoff, kitchenTotals, totalBoxes, DAILY_CAPACITY,
 
 const baseOrder = { office: 'Hebbal software office', kitchen: 'Kitchen A', veg: 40, nonVeg: 20 };
 
+// These ISO timestamps are UTC; Jan 1 at 04:30Z is exactly 10:00 AM in Mysuru (UTC+5:30).
+// If the cutoff changes, move the before/at/after instants below to match it.
 test('accepts an order one minute before the 10 AM cutoff', () => {
   const result = acceptOrder(baseOrder, new Date('2026-01-01T04:29:00Z'));
   assert.equal(result.ok, true);
