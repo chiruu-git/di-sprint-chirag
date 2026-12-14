@@ -1,7 +1,7 @@
 // To change the cutoff, edit this minutes-after-midnight value (e.g. 14 * 60 = 2:00 PM).
 // Also update the cutoff message below, the labels in index.html and assets/js/app.js,
 // and the UTC test instants in test/order-logic.test.js (tests convert to Mysuru time).
-export const CUTOFF_MINUTES = 22 * 60;
+export const CUTOFF_MINUTES = 10 * 60;
 export const DAILY_CAPACITY = 250;
 export const SERVICE_TIME_ZONE = 'Asia/Kolkata';
 
