@@ -12,7 +12,7 @@ export function serviceClockParts(date) {
   }).formatToParts(date);
   return Object.fromEntries(parts.filter(part => part.type === 'hour' || part.type === 'minute').map(part => [part.type, Number(part.value)]));
 }
-
+// n
 export function serviceDayKey(date) {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: SERVICE_TIME_ZONE,
