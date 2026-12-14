@@ -1,5 +1,5 @@
 // Change these shared rules here; the cutoff uses Mysuru local time.
-export const CUTOFF_MINUTES = 10 * 60;
+export const CUTOFF_MINUTES = 19 * 60;
 export const DAILY_CAPACITY = 250;
 export const SERVICE_TIME_ZONE = 'Asia/Kolkata';
 
