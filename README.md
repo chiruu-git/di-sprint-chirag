@@ -12,10 +12,10 @@ Offices currently send lunch orders by WhatsApp until 10:00 AM. Late messages ar
 
 ## What the app does
 
-- Provides a dedicated page for offices to enter their name, assigned kitchen, and whole-box veg and non-veg quantities.
-- Enforces the 10:00 AM cutoff in code using Mysuru time (`Asia/Kolkata`). Orders at exactly 10:00 AM and later are rejected.
+- Provides a dedicated page for offices to enter their name, assigned kitchen, and whole-box veg, non-veg, and Jain quantities.
+- Enforces a configurable cutoff in code using Mysuru time (`Asia/Kolkata`). The sprint brief specifies 10:00 AM; this demo is currently set to 1:00 PM for the live-change demonstration. Orders at exactly 1:00 PM and later are rejected.
 - Applies a combined 250-box daily capacity across the two kitchens. An order that exceeds the remaining capacity is rejected in full.
-- Provides a separate kitchen page with live veg, non-veg, and total box counts by kitchen, plus an office-by-office roll-up.
+- Provides a separate kitchen page with live veg, non-veg, Jain, and total box counts by kitchen, plus an office-by-office roll-up.
 - Includes a sample day on the kitchen page. The 10:04 AM Law College order is excluded as late.
 
 ## Before and demo behavior
@@ -23,7 +23,7 @@ Offices currently send lunch orders by WhatsApp until 10:00 AM. Late messages ar
 | Measure | Client baseline | Demo behavior |
 | --- | --- | --- |
 | Daily production | 250 boxes across two kitchens | Caps the day's orders at 250 boxes across both kitchens in this browser |
-| Order cutoff | WhatsApp orders due by 10:00 AM; late acceptance varies | Code accepts before 10:00 AM IST and rejects at or after 10:00 AM |
+| Order cutoff | WhatsApp orders due by 10:00 AM; late acceptance varies | Demo is set to 1:00 PM: code accepts before 1:00 PM IST and rejects at or after 1:00 PM |
 | Kitchen count | Manager counts by hand and calls kitchens | Calculates separate totals from confirmed orders |
 | Wrong-count frequency | About 1 day in 20 | No operational after-measure yet; the demo replaces manual addition with computed totals |
 | Boxes affected | About 15 short or wasted on a wrong-count day | No after-measure yet; the kitchen page displays the accepted quantities |
@@ -45,9 +45,9 @@ This is an upper-bound exposure, not a promised saving. The brief combines boxes
 ### Live demo
 
 1. Open the [office order page](https://chiruu-git.github.io/di-sprint-chirag/).
-2. Enter an office name, choose Kitchen A or B, set veg and/or non-veg quantities, then confirm before 10:00 AM IST.
+2. Enter an office name, choose Kitchen A or B, set veg, non-veg, and/or Jain quantities, then confirm before 1:00 PM IST (the demo cutoff; the brief baseline is 10:00 AM).
 3. Open the [kitchen counts page](https://chiruu-git.github.io/di-sprint-chirag/kitchen.html) to see the order totals.
-4. After 10:00 AM, ordering is closed. Use **Load sample day** on the kitchen page to demonstrate the on-time example, then **Reset today's orders** to clear today's browser data.
+4. After 1:00 PM, ordering is closed in this demo. Use **Load sample day** on the kitchen page to demonstrate the on-time example, then **Reset today's orders** to clear today's browser data.
 
 ### Run locally
 
@@ -71,7 +71,7 @@ Kitchen assignment is selected on the order form. For the sample day, Hebbal and
 
 ## Tests and deployment
 
-`npm test` covers the 10:00 AM cutoff, kitchen totals, order validation, and the combined daily capacity. The workflow at `.github/workflows/deploy.yml` runs tests on every push and deploys passing changes on `main` or `master` to GitHub Pages.
+`npm test` covers the current 1:00 PM demo cutoff, kitchen totals including Jain meals, order validation, and the combined daily capacity. The workflow at `.github/workflows/deploy.yml` runs tests on every push and deploys passing changes on `main` or `master` to GitHub Pages.
 
 ## AI tools used
 

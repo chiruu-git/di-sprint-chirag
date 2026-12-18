@@ -1,7 +1,7 @@
-// To change the cutoff, edit minutes after midnight here (22 * 60 = 10:00 PM).
+// To change the cutoff, edit minutes after midnight here (13 * 60 = 1:00 PM).
 // Also update this rejection message, the cutoff labels in app.js and index.html,
 // and the before/at/after test times in test/order-logic.test.js.
-export const CUTOFF_MINUTES = 10 * 60; // time
+export const CUTOFF_MINUTES = 13 * 60;
 export const DAILY_CAPACITY = 250;
 export const SERVICE_TIME_ZONE = 'Asia/Kolkata';
 
@@ -28,7 +28,7 @@ export function isBeforeCutoff(date) {
 }
 
 export function totalBoxes(orders) {
-  return orders.reduce((total, order) => total + order.veg + order.nonVeg, 0);
+  return orders.reduce((total, order) => total + order.veg + order.nonVeg + (order.jain ?? 0), 0);
 }
 
 export function replaceDayOrders(allOrders, day, dayOrders) {
@@ -38,28 +38,30 @@ export function replaceDayOrders(allOrders, day, dayOrders) {
 export function acceptOrder(order, now = new Date(), existingOrders = []) {
   // Keep every acceptance rule in this gate so UI changes cannot bypass them.
   // Keep the time in this rejection message synchronized with CUTOFF_MINUTES above.
-  if (!isBeforeCutoff(now)) return { ok: false, message: 'Today’s ordering window closed at 10:00 AM. Please contact the manager for help.' }; // time
+  if (!isBeforeCutoff(now)) return { ok: false, message: 'Today’s ordering window closed at 1:00 PM. Please contact the manager for help.' }; // time
   if (!order.office?.trim()) return { ok: false, message: 'Enter your office name.' };
   if (!['Kitchen A', 'Kitchen B'].includes(order.kitchen)) return { ok: false, message: 'Choose a kitchen.' };
-  if (!Number.isInteger(order.veg) || !Number.isInteger(order.nonVeg) || order.veg < 0 || order.nonVeg < 0 || order.veg + order.nonVeg < 1) {
+  const jain = order.jain ?? 0;
+  if (!Number.isInteger(order.veg) || !Number.isInteger(order.nonVeg) || !Number.isInteger(jain) || order.veg < 0 || order.nonVeg < 0 || jain < 0 || order.veg + order.nonVeg + jain < 1) {
     return { ok: false, message: 'Enter a whole-box quantity. At least one box is required.' };
   }
   const remaining = Math.max(0, DAILY_CAPACITY - totalBoxes(existingOrders));
-  const requested = order.veg + order.nonVeg;
+  const requested = order.veg + order.nonVeg + jain;
   if (requested > remaining) {
     if (remaining === 0) return { ok: false, message: 'Today’s 250-box capacity is full. We can’t take more orders today.' };
     return { ok: false, message: `Only ${remaining} ${remaining === 1 ? 'box' : 'boxes'} remain in today’s 250-box capacity. Reduce the order and try again.` };
   }
-  return { ok: true, order: { ...order, office: order.office.trim() } };
+  return { ok: true, order: { ...order, office: order.office.trim(), jain } };
 }
 
 export function kitchenTotals(orders) {
   // Change the grouping or meal categories here if kitchen reporting changes.
   return orders.reduce((totals, order) => {
     const kitchen = order.kitchen;
-    totals[kitchen] ??= { veg: 0, nonVeg: 0 };
+    totals[kitchen] ??= { veg: 0, nonVeg: 0, jain: 0 };
     totals[kitchen].veg += order.veg;
     totals[kitchen].nonVeg += order.nonVeg;
+    totals[kitchen].jain += order.jain ?? 0;
     return totals;
   }, {});
 }

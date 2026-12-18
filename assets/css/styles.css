@@ -464,7 +464,7 @@ input, select {
 
 .quantity-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 9px;
 }
 
@@ -586,7 +586,8 @@ input, select {
 
 .meal-counts {
   display: flex;
-  gap: 29px;
+  justify-content: space-between;
+  gap: 10px;
   margin: 13px 0 10px;
 }
 
@@ -1196,7 +1197,7 @@ footer {
 }
 
 .kitchen-summary .meal-counts {
-  gap: 48px;
+  gap: 12px;
   margin: 19px 0 15px;
 }
 
@@ -1259,7 +1260,7 @@ footer {
   }
 
   .kitchen-summary .meal-counts {
-    gap: 25px;
+    gap: 8px;
   }
 
   .order-dashboard .section-heading {
@@ -1299,6 +1300,10 @@ footer {
 
   .service-pill {
     display: none;
+  }
+
+  .quantity-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .kitchen-summary .kitchen-grid {

@@ -17,7 +17,7 @@ function updateCutoff() {
   const openByTime = isBeforeCutoff(new Date());
   const remaining = Math.max(0, DAILY_CAPACITY - totalBoxes(getTodayOrders()));
   const open = openByTime && remaining > 0;
-  cutoffLabel.textContent = !openByTime ? 'Cutoff passed · orders closed' : remaining === 0 ? 'Daily capacity reached · orders closed' : `Orders open until 10:00 PM · ${remaining} boxes left`;
+  cutoffLabel.textContent = !openByTime ? 'Cutoff passed · orders closed' : remaining === 0 ? 'Daily capacity reached · orders closed' : `Orders open until 1:00 PM · ${remaining} boxes left`;
   cutoffLabel.classList.toggle('closed', !open);
   form.querySelectorAll('input, select, button[type="submit"]').forEach(el => { el.disabled = !open; });
 }
@@ -43,6 +43,7 @@ form.addEventListener('submit', event => {
     kitchen: data.get('kitchen'),
     veg: Number(data.get('veg') || 0),
     nonVeg: Number(data.get('nonVeg') || 0),
+    jain: Number(data.get('jain') || 0),
     day: serviceDayKey(new Date()),
     time: new Date().toLocaleTimeString('en-IN', { timeZone: SERVICE_TIME_ZONE, hour: '2-digit', minute: '2-digit', hour12: true })
   };

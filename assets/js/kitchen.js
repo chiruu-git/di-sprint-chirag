@@ -30,18 +30,18 @@ function render() {
   capacityFill.setAttribute('aria-valuenow', String(Math.min(DAILY_CAPACITY, boxes)));
   capacityNote.textContent = remaining === 0 ? 'Daily capacity reached' : `${remaining} boxes remain across both kitchens`;
   kitchenGrid.innerHTML = ['Kitchen A', 'Kitchen B'].map(kitchen => {
-    const counts = totals[kitchen] || { veg: 0, nonVeg: 0 };
-    return `<article class="kitchen-card"><div class="kitchen-title"><span class="kitchen-dot"></span><h3>${kitchen}</h3></div><div class="meal-counts"><div><span>VEG</span><strong>${formatQuantity(counts.veg)}</strong></div><div><span>NON-VEG</span><strong>${formatQuantity(counts.nonVeg)}</strong></div></div><div class="total-row"><span>Total boxes</span><strong>${counts.veg + counts.nonVeg}</strong></div></article>`;
+    const counts = totals[kitchen] || { veg: 0, nonVeg: 0, jain: 0 };
+    return `<article class="kitchen-card"><div class="kitchen-title"><span class="kitchen-dot"></span><h3>${kitchen}</h3></div><div class="meal-counts"><div><span>VEG</span><strong>${formatQuantity(counts.veg)}</strong></div><div><span>NON-VEG</span><strong>${formatQuantity(counts.nonVeg)}</strong></div><div><span>JAIN</span><strong>${formatQuantity(counts.jain)}</strong></div></div><div class="total-row"><span>Total boxes</span><strong>${counts.veg + counts.nonVeg + counts.jain}</strong></div></article>`;
   }).join('');
-  orderList.innerHTML = orders.length ? orders.slice().reverse().map(order => `<li class="order-row"><div class="order-main"><strong>${escapeHtml(order.office)}</strong><span>${escapeHtml(order.kitchen)} · ${escapeHtml(order.time)}</span></div><div class="order-quantities"><span>${order.veg} veg</span><span>${order.nonVeg} non-veg</span></div></li>`).join('') : '<li class="empty-state">No confirmed orders yet. Orders will appear here after an office submits one.</li>';
+  orderList.innerHTML = orders.length ? orders.slice().reverse().map(order => `<li class="order-row"><div class="order-main"><strong>${escapeHtml(order.office)}</strong><span>${escapeHtml(order.kitchen)} · ${escapeHtml(order.time)}</span></div><div class="order-quantities"><span>${order.veg} veg</span><span>${order.nonVeg} non-veg</span><span>${order.jain ?? 0} Jain</span></div></li>`).join('') : '<li class="empty-state">No confirmed orders yet. Orders will appear here after an office submits one.</li>';
 }
 
 sampleButton.addEventListener('click', () => {
   // Edit this sample set for a different reviewer demo; the late sample stays excluded.
   const sample = [
-    { office: 'Hebbal software office', kitchen: 'Kitchen A', veg: 40, nonVeg: 20, day: serviceDayKey(new Date()), time: '9:12 AM' },
-    { office: 'Saraswathipuram bank branch', kitchen: 'Kitchen B', veg: 15, nonVeg: 0, day: serviceDayKey(new Date()), time: '9:58 AM' },
-    { office: 'Hospital admin', kitchen: 'Kitchen A', veg: 30, nonVeg: 0, day: serviceDayKey(new Date()), time: '8:40 AM' }
+    { office: 'Hebbal software office', kitchen: 'Kitchen A', veg: 40, nonVeg: 20, jain: 0, day: serviceDayKey(new Date()), time: '9:12 AM' },
+    { office: 'Saraswathipuram bank branch', kitchen: 'Kitchen B', veg: 15, nonVeg: 0, jain: 0, day: serviceDayKey(new Date()), time: '9:58 AM' },
+    { office: 'Hospital admin', kitchen: 'Kitchen A', veg: 30, nonVeg: 0, jain: 0, day: serviceDayKey(new Date()), time: '8:40 AM' }
   ];
   saveTodayOrders(sample);
   render();
